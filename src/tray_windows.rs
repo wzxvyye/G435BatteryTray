@@ -1315,6 +1315,7 @@ unsafe extern "system" fn wnd_proc(
                         ID_DONATE => {
                             unsafe {
                                 let url = to_wide("https://www.donationalerts.com/dashboard");
+                                let url = to_wide("https://www.donationalerts.com/r/wzxvyye");
                                 ShellExecuteW(null_mut(), to_wide("open").as_ptr(), url.as_ptr(), null(), null(), SW_SHOWNORMAL);
                             }
                         }

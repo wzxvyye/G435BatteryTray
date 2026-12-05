@@ -43,7 +43,7 @@
 | Language / Язык | Переключить EN / RU. |
 | Оповещ. ВКЛ/ВЫКЛ | Включить/выключить уведомления при низком заряде (≤15%). |
 | Выход | Закрыть программу. |
-| ♥ | Поддержать разработчика (DonationAlerts). |
+| :heart: | Поддержать разработчика ([DonationAlerts](https://www.donationalerts.com/r/wzxvyye)). |
 
 ### Как пользоваться
 
@@ -255,6 +255,12 @@ Windows 10: sharp corners — normal.
 The percentage is real, derived from the battery voltage curve.  
 But it's smoothed: median of last 3 reads + hysteresis — so it doesn't flicker 92-93 every 15 min. When charge actually changes, the number follows.
 </details>
+
+---
+
+## Support
+
+If you find this tool useful, you can support the developer via [DonationAlerts](https://www.donationalerts.com/r/wzxvyye).
 
 ---
 
