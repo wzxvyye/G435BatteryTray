@@ -37,8 +37,9 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     SetLayeredWindowAttributes, SetTimer, SetWindowPos, ShowWindow, SystemParametersInfoW,
     TranslateMessage, WM_ACTIVATE, WM_CLOSE, WM_CREATE, WM_DESTROY, WM_ERASEBKGND, WM_LBUTTONUP,
     WM_MOUSEMOVE, WM_PAINT, WM_TIMER, WNDCLASSW, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
-    WS_EX_TOPMOST, WS_POPUP,
+    WS_EX_TOPMOST, WS_POPUP, SW_SHOWNORMAL,
 };
+use windows_sys::Win32::UI::Shell::ShellExecuteW;
 
 const TIMER_STATUS: usize = 1;
 const TIMER_ANIM: usize = 2;
@@ -51,9 +52,10 @@ const ID_COMBOS: i32 = 102;
 const ID_LANG: i32 = 103;
 const ID_QUIT: i32 = 104;
 const ID_NOTIFY: i32 = 105;
-const BUTTON_COUNT: usize = 6;
+const ID_DONATE: i32 = 106;
+const BUTTON_COUNT: usize = 7;
 const BUTTON_IDS: [i32; BUTTON_COUNT] =
-    [ID_REFRESH, ID_AUTOSTART, ID_COMBOS, ID_LANG, ID_NOTIFY, ID_QUIT];
+    [ID_REFRESH, ID_AUTOSTART, ID_COMBOS, ID_LANG, ID_NOTIFY, ID_QUIT, ID_DONATE];
 
 const W: i32 = 268;
 const H: i32 = 220;
@@ -207,8 +209,9 @@ fn buttons() -> [Btn; BUTTON_COUNT] {
         Btn { id: ID_AUTOSTART, x: 138, y: 112, w: 118, h: 28, toggle: true },
         Btn { id: ID_COMBOS, x: 12, y: 146, w: 118, h: 28, toggle: true },
         Btn { id: ID_LANG, x: 138, y: 146, w: 118, h: 28, toggle: false },
-        Btn { id: ID_NOTIFY, x: 12, y: 180, w: 140, h: 28, toggle: true },
-        Btn { id: ID_QUIT, x: 160, y: 180, w: 96, h: 28, toggle: false },
+        Btn { id: ID_NOTIFY, x: 12, y: 180, w: 86, h: 28, toggle: true },
+        Btn { id: ID_QUIT, x: 104, y: 180, w: 86, h: 28, toggle: false },
+        Btn { id: ID_DONATE, x: 196, y: 180, w: 60, h: 28, toggle: false },
     ]
 }
 
@@ -416,6 +419,7 @@ unsafe fn paint(hwnd: HWND) {
                     }
                 }
                 ID_QUIT => tr(state.lang, "Quit", "Выход").into(),
+                ID_DONATE => "\u{2665}".into(), // ♥
                 _ => String::new(),
             };
             let mut rc = RECT {
@@ -781,6 +785,7 @@ fn tip_text(lang: Lang, id: i32) -> &'static str {
             "Уведомлять при заряде ≤15%",
         ),
         ID_QUIT => tr(lang, "Quit the app", "Закрыть программу"),
+        ID_DONATE => tr(lang, "Support the developer (DonationAlerts)", "Поддержать разработчика (DonationAlerts)"),
         _ => "",
     }
 }
@@ -1306,6 +1311,12 @@ unsafe extern "system" fn wnd_proc(
                         ID_QUIT => {
                             DestroyWindow(hwnd);
                             return 0;
+                        }
+                        ID_DONATE => {
+                            unsafe {
+                                let url = to_wide("https://www.donationalerts.com/dashboard");
+                                ShellExecuteW(null_mut(), to_wide("open").as_ptr(), url.as_ptr(), null(), null(), SW_SHOWNORMAL);
+                            }
                         }
                         _ => {}
                     }
