@@ -43,7 +43,7 @@
 | Language / Язык | Переключить EN / RU. |
 | Оповещ. ВКЛ/ВЫКЛ | Включить/выключить уведомления при низком заряде (≤15%). |
 | Выход | Закрыть программу. |
-| ♥ Поддержать | (https://www.donationalerts.com/r/wzxvyye). |
+| ♥ Поддержать | [DonationAlerts](https://www.donationalerts.com/r/wzxvyye) |
 
 ### Как пользоваться
 
@@ -190,7 +190,7 @@ Right-click tray -> tap Language: EN / Язык: RU. Saved to config.txt.
 
 ## Support
 
-[DonationAlerts](https://www.donationalerts.com/r/wzxvyye)
+[https://www.donationalerts.com/r/wzxvyye](https://www.donationalerts.com/r/wzxvyye)
 
 ---
 
