@@ -271,14 +271,14 @@ fn apply_status(status: Status) {
         s.line3 = ui.line3.clone();
         s.millivolts = ui.millivolts.clone();
         s.tooltip = ui.tooltip.clone();
-        s.tooltip_sub = format!("{} — {}\n{}", pct.map_or("--%".into(), |v| format!("{v}%")), ui.line2, ui.millivolts);
+        s.tooltip_sub = format!("{} — {}", pct.map_or("--%".into(), |v| format!("{v}%")), ui.line2);
         s.tone = ui.tone;
     });
     unsafe {
         let tray_ptr = std::ptr::addr_of_mut!(TRAY);
         if let Some(t) = (*tray_ptr).as_mut() {
             let _ = t.set_icon(Some(make_icon(pct, ui.tone)));
-            let tip = with_state(|s| format!("🎧 G435\n{}\n{}", s.tooltip_sub, s.millivolts));
+            let tip = with_state(|s| format!("🎧 G435\n{}", s.tooltip_sub));
             let _ = t.set_tooltip(Some(tip));
         }
     }

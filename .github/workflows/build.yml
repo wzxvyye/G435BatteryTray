@@ -71,17 +71,15 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $dir = "g435-tray-$env:VERSION-${{ matrix.name }}"
-          New-Item -ItemType Directory $dir | Out-Null
-          Copy-Item target/release/g435-tray.exe, LICENSE, THIRD-PARTY-NOTICES, README.md $dir
-          Compress-Archive -Path $dir -DestinationPath "$dir.zip"
+          $name = "g435-tray-$env:VERSION-x86_64-windows.exe"
+          Move-Item target/release/g435-tray.exe $name -Force
 
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.name }}
           path: |
             g435-tray-*.tar.gz
-            g435-tray-*.zip
+            g435-tray-*.exe
 
   release:
     needs: build
