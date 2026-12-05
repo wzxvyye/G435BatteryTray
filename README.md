@@ -2,173 +2,164 @@
 
 # G435 Battery Tray
 
-Русский / English — трей-индикатор заряда для Logitech G435 (LIGHTSPEED) на Windows.  
-Показывает процент крупными цифрами, открывает тёмный попап по правому клику, определяет зарядку, уведомляет о низком заряде.
+**Узнай заряд Logitech G435 прямо в трее Windows. Точный процент, прогноз времени, зарядка, уведомления. EN / RU.**
 
-![Windows](https://img.shields.io/badge/Windows-11%20|%2024H2-00a4ef?logo=windows)
+![Windows](https://img.shields.io/badge/Windows-11|24H2-00a4ef?logo=windows)
 ![Rust](https://img.shields.io/badge/Rust-1.80%2B-orange?logo=rust)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Size](https://img.shields.io/badge/EXE-~700KB-blue)
 
-[Скачать последний Release](https://github.com/wzxvyye/G435BatteryTray/releases/latest)
+**Автор: [wzxvyye](https://github.com/wzxvyye)**  
+**GitHub: https://github.com/wzxvyye/G435BatteryTray**
+
+[Скачать последнюю версию](https://github.com/wzxvyye/G435BatteryTray/releases/latest)
 
 </div>
 
 ---
 
-## Русский
+## Как узнать процент заряда наушников Logitech G435 на Windows
 
-### Возможности
+Стандартная Windows **не показывает** заряд батареи гарнитуры Logitech G435. Донгл не передаёт эту информацию системе.
+
+**Решение:** программа G435 Battery Tray. Она читает напряжение аккумулятора напрямую через HID-протокол и показывает точный процент в системном трее крупными цифрами.
+
+## Возможности
 
 | Функция | Описание |
 |---------|----------|
-| Цифры в трее | Процент жирным шрифтом, без значков. Зелёный при зарядке, красный при низком заряде. |
-| Зарядка | Автоматическое определение по росту напряжения (даже если донгл не отдаёт флаг). |
-| Низкий заряд | Подсветка красным + всплывающее уведомление с анимацией, звуком и кнопкой закрыть. |
-| Прогноз | Отдельная строка «до 100% …» при зарядке и «хватит на …» при работе от батареи. |
-| Русский / English | Переключение из попапа, сохраняется в конфиге. |
-| Подсказки | Наведите курсор на кнопку — через 0.5 с появится пояснение. |
-| Анимации | Плавный выезд попапа снизу, панель команд — слева, цвет кнопок плавно меняется. |
-| Команды | Список комбинаций кнопок гарнитуры (Mute, Power, Vol) — отдельная панель слева. |
-| Автообновление | Раз в 15 минут (настраивается --interval). Во время звонка ждёт тишины. |
-| 0% CPU | В простое процессор не нагружает. Память ~3 МБ. |
+| Процент заряда в трее Windows | Крупные цифры, без лишних значков. Зелёный цвет при зарядке, красный при низком заряде. |
+| Определение зарядки | Автоматически: программа определяет что гарнитура заряжается по росту напряжения (даже если донгл не отдаёт флаг). |
+| Прогноз времени | Отдельно «до 100%» при зарядке и «хватит на N часов» на батарее. |
+| Уведомление о низком заряде | Всплывающее окно с анимацией, звуком и кнопкой закрыть при ≤15%. Включается/выключается. |
+| Русский / English | Переключение языка из попапа, сохраняется в настройках. |
+| Подсказки | Наведите на кнопку — через 0.5 с появится пояснение. |
+| Анимации | Плавный выезд попапа, панель команд выезжает слева. |
+| Комбинации кнопок гарнитуры | Список: Mute, Power, Volume +/-, Play/Pause — отдельная панель. |
+| Автообновление | Раз в 15 минут (настраивается). Во время звонка или игры ждёт тишины. |
+| 0% CPU в простое | Память ~3 МБ. Не влияет на производительность. |
+| DonationAlerts | Кнопка поддержки разработчика. |
 
-### Кнопки попапа
+## Кнопки попапа
 
 | Кнопка | Действие |
 |--------|----------|
-| Обновить | Принудительно прочитать заряд прямо сейчас. |
-| Автозапуск | Запускать с Windows (создаёт ключ в реестре). |
-| Команды | Открыть/закрыть панель с комбинациями кнопок гарнитуры. |
+| Обновить | Принудительно прочитать заряд гарнитуры сейчас. |
+| Автозапуск | Добавить программу в автозагрузку Windows (реестр). |
+| Команды | Открыть шпаргалку комбинаций кнопок гарнитуры. |
 | Language / Язык | Переключить EN / RU. |
-| Оповещ. ВКЛ/ВЫКЛ | Включить/выключить уведомления при низком заряде (≤15%). |
+| Оповещ. ВКЛ/ВЫКЛ | Вкл/выкл уведомления при низком заряде. |
 | Выход | Закрыть программу. |
-| :heart: | Поддержать разработчика ([DonationAlerts](https://www.donationalerts.com/r/wzxvyye)). |
+| ♥ Поддержать | Открыть DonationAlerts для поддержки автора. |
 
-### Как пользоваться
+## Как установить и запустить
 
-1. Скачайте `.exe` со страницы [Releases](https://github.com/wzxvyye/G435BatteryTray/releases/latest).
-2. Запустите — в системном трее появится значок с процентом.
-3. ПКМ (правый клик) по иконке — откроется попап.
+1. Скачай `.exe` со страницы [Releases](https://github.com/wzxvyye/G435BatteryTray/releases/latest).
+2. Запусти — в трее появится иконка с процентом заряда наушников.
+3. Нажми ПКМ (правой кнопкой мыши) по иконке — откроется попап с подробной информацией.
+4. Программа сама сохраняет настройки в `%LOCALAPPDATA%\g435-tray\config.txt`.
 
-Настройки хранятся в `%LOCALAPPDATA%\g435-tray\config.txt`.  
-Переносить просто — скопируйте `.exe` в любую папку.
+Просто скопируй `.exe` в любую папку — установка не требуется.
 
 ```
 g435-tray.exe              # обычный запуск
-g435-tray.exe --once       # прочитать и вывести, затем завершиться
+g435-tray.exe --once       # прочитать заряд разово, вывести и выйти
 g435-tray.exe --interval 5 # опрос каждые 5 минут (по умолч. 15)
 g435-tray.exe --help       # справка
 ```
 
-### FAQ
+## FAQ — Часто задаваемые вопросы
 
 <details>
 <summary><b>Сколько потребляет процессор / память?</b></summary>
 
-Практически ноль. В простое — 0% CPU.  
-Краткий всплеск (~2-5%, длится <1 мс) только при перерисовке попапа.  
+Практически ноль. В простое — 0% CPU. Краткий всплеск (~2-5%, длится <1 мс) при перерисовке попапа.  
 Память: ~3 МБ рабочего набора.
 </details>
 
 <details>
-<summary><b>Как понять что гарнитура заряжается?</b></summary>
+<summary><b>Как программа определяет что гарнитура заряжается?</b></summary>
 
-Донгл G435 не передаёт флаг «заряжается». Программа определяет зарядку по устойчивому росту напряжения:  
-- >=9 мВ за 3 мин,  
-- или >=6 мВ за 20 мин,  
-- и так далее для медленного роста.
-
-После отсоединения кабеля состояние сбрасывается через 30 мин.
+Донгл Logitech G435 не передаёт флаг «заряжается». G435 Battery Tray определяет это по устойчивому росту напряжения:  
+- >=9 мВ за 3 минуты,  
+- или >=6 мВ за 20 минут,  
+- и т.д. для медленного роста.  
+После отключения кабеля статус сбрасывается через 30 минут.
 </details>
 
 <details>
 <summary><b>Прерывает ли опрос звук / микрофон?</b></summary>
 
-Да, каждый опрос длится ~0.6 с, и на это время звук/микрофон заикаются.  
-Программа откладывает плановый опрос пока гарнитура воспроизводит аудио (макс. 30 мин).  
+Да, опрос занимает ~0.6 с — на это время звук и микрофон могут «заикаться».  
+Плановый опрос откладывается если гарнитура воспроизводит аудио (макс. 30 мин).  
 Принудительное «Обновить» срабатывает немедленно.
 </details>
 
 <details>
 <summary><b>Как часто обновляется заряд?</b></summary>
 
-Каждые 15 минут по умолчанию. Можно изменить ключом --interval <минуты>.  
+По умолчанию каждые 15 минут. Можно изменить ключом --interval <минуты>.  
 Ручное обновление — кнопка «Обновить» в попапе.
 </details>
 
 <details>
-<summary><b>Как переключить язык?</b></summary>
+<summary><b>Как переключить язык программы?</b></summary>
 
-Откройте попап (ПКМ по иконке) -> кнопка Language: EN / Язык: RU.  
-Сохраняется в config.txt, после перезапуска не сбрасывается.
+Открой попап (ПКМ по иконке) -> нажми кнопку Language: EN / Язык: RU.  
+Язык сохраняется в config.txt и не сбрасывается после перезапуска.
 </details>
 
 <details>
 <summary><b>Как отключить уведомления о низком заряде?</b></summary>
 
-Кнопка «Оповещ. ВКЛ/ВЫКЛ» в попапе.  
-Даже выключенные уведомления не мешают — иконка и попап всё равно краснеют при ≤15%.
+Используй кнопку «Оповещ. ВКЛ/ВЫКЛ» в попапе.  
+Даже при выключенных уведомлениях иконка и попап краснеют при ≤15%.
 </details>
 
 <details>
-<summary><b>Где лежит конфиг и история?</b></summary>
+<summary><b>Где хранятся настройки и история замеров?</b></summary>
 
 `%LOCALAPPDATA%\g435-tray\`  
-- config.txt — язык, оповещения.  
-- last.txt — последний замер (процент, мВ, время). Нужен для определения зарядки после перезапуска.
+- config.txt — язык, оповещения  
+- last.txt — последний замер (процент, мВ, время), нужен для определения зарядки после перезапуска
 </details>
 
 <details>
-<summary><b>Как собрать из исходников?</b></summary>
+<summary><b>G435 Battery Tray работает на Windows 10?</b></summary>
+
+Да. На Windows 11 углы попапа скруглённые (через DWM), на Windows 10 — прямые. В остальном всё одинаково.
+</details>
+
+<details>
+<summary><b>Процент заряда кажется застывшим — он настоящий?</b></summary>
+
+Да, процент реальный, берётся из напряжения батареи по калибровочной кривой G435.  
+Но он сглажен: медиана последних 3 замеров + гистерезис — чтобы цифра не прыгала 92-93 каждые 15 минут.  
+Когда заряд реально меняется — цифра изменяется.
+</details>
+
+<details>
+<summary><b>Как собрать программу из исходного кода?</b></summary>
 
 ```
 git clone https://github.com/wzxvyye/G435BatteryTray
 cd G435BatteryTray
 cargo build --release
 ```
-Готовый .exe будет в target/release/g435-tray.exe.
-</details>
-
-<details>
-<summary><b>Скруглённые углы?</b></summary>
-
-На Windows 11 — да, через DWM (DWMWCP_ROUND).  
-На Windows 10 углы будут прямыми — это нормально.
-</details>
-
-<details>
-<summary><b>Процент не меняется — он настоящий?</b></summary>
-
-Процент реальный, берётся из напряжения батареи по калибровочной кривой G435.  
-Но он сглаживается: программа не дёргается при каждом mV — используется медиана последних 3 замеров + гистерезис.  
-Так цифра не прыгает 92-93 каждые 15 минут. Когда заряд реально меняется — цифра изменится.
+Готовый .exe: target/release/g435-tray.exe
 </details>
 
 ---
 
-## English
+## English — G435 Battery Percentage on Windows
 
-### Features
+Windows does not show the Logitech G435 headset battery level by default. This app reads the battery voltage directly via HID and displays the exact percentage in the system tray — no extra software needed.
 
-| Feature | Description |
-|---------|-------------|
-| Tray digits | Bold percentage, no icons. Green while charging, red when low. |
-| Charging | Detected from voltage rise (the dongle has no charge flag). |
-| Low battery | Red highlight + animated toast with sound and close button. |
-| Estimates | Separate lines for "to 100%" (charging) and "left" (battery). |
-| EN / RU | Switch from the popup, persisted in config. |
-| Tooltips | Hover a button for 0.5 s to see what it does. |
-| Animations | Popup slides up, commands slide left, buttons fade on hover. |
-| Commands | Headset button cheat-sheet in a separate side panel. |
-| Auto-poll | Every 15 minutes. Waits while audio is active. |
-| 0% CPU | Idle CPU: 0%. Memory: ~3 MB. |
+### Quick Start
 
-### Usage
-
-1. Download `.exe` from [Releases](https://github.com/wzxvyye/g435-battery-tray/releases/latest).
-2. Run it — tray icon appears with the percentage.
-3. Right-click the icon -> popup opens.
+1. Download `.exe` from [Releases](https://github.com/wzxvyye/G435BatteryTray/releases/latest).
+2. Run it — tray icon shows battery percentage.
+3. Right-click for the detailed popup.
 
 ```
 g435-tray.exe              # normal run
@@ -187,83 +178,41 @@ Memory: ~3 MB working set.
 </details>
 
 <details>
-<summary><b>How does the app know the headset is charging?</b></summary>
+<summary><b>How does the app detect charging?</b></summary>
 
-The G435 dongle does not report a charging flag. The app infers it from a sustained voltage rise:  
-- >=9 mV in 3 min,  
-- >=6 mV in 20 min, etc.
-
-After the cable is removed the charging state clears in 30 min.
+The G435 dongle does not report a charging flag. The app infers it from sustained voltage rise: >=9 mV in 3 min or >=6 mV in 20 min. Clears 30 min after unplugging.
 </details>
 
 <details>
-<summary><b>Does polling interrupt audio / mic?</b></summary>
+<summary><b>Does polling interrupt audio?</b></summary>
 
-Each poll takes ~0.6 s and briefly stutters audio. Scheduled polls defer while the headset is playing sound (max 30 min). Manual "Refresh" fires immediately.
+Each poll takes ~0.6 s and briefly stutters audio. Scheduled polls defer while audio is active (max 30 min). Manual "Refresh" fires immediately.
 </details>
 
 <details>
-<summary><b>Update interval?</b></summary>
+<summary><b>How to switch language?</b></summary>
 
-Every 15 minutes by default. Use --interval <minutes>.  
-Manual refresh: tap Refresh in the popup.
+Right-click tray -> tap Language: EN / Язык: RU. Saved to config.txt across restarts.
 </details>
 
 <details>
-<summary><b>How to switch the language?</b></summary>
-
-Open the popup (right-click tray) -> tap Language: EN / Язык: RU.  
-Saved to config.txt, persists across restarts.
-</details>
-
-<details>
-<summary><b>How to toggle low-battery notifications?</b></summary>
-
-Use the Low alert: ON / OFF button in the popup.  
-Even when off, the tray icon and popup still turn red at ≤15%.
-</details>
-
-<details>
-<summary><b>Config and history location?</b></summary>
+<summary><b>Where are config and history stored?</b></summary>
 
 %LOCALAPPDATA%\g435-tray\  
-- config.txt — language + notification preference.  
-- last.txt — last reading (percent, mV, timestamp).
-</details>
-
-<details>
-<summary><b>Build from source</b></summary>
-
-```
-git clone https://github.com/wzxvyye/G435BatteryTray
-cd G435BatteryTray
-cargo build --release
-```
-Output: target/release/g435-tray.exe.
-</details>
-
-<details>
-<summary><b>Rounded corners?</b></summary>
-
-Windows 11: yes, via DWM (DWMWCP_ROUND).  
-Windows 10: sharp corners — normal.
-</details>
-
-<details>
-<summary><b>The percentage seems stuck — is it real?</b></summary>
-
-The percentage is real, derived from the battery voltage curve.  
-But it's smoothed: median of last 3 reads + hysteresis — so it doesn't flicker 92-93 every 15 min. When charge actually changes, the number follows.
+- config.txt — language + notifications  
+- last.txt — last reading (percent, mV, timestamp)
 </details>
 
 ---
 
-## Support
+## Поддержка / Support
 
-If you find this tool useful, you can support the developer via [DonationAlerts](https://www.donationalerts.com/r/wzxvyye).
+Если программа полезна — поддержите автора: [DonationAlerts](https://www.donationalerts.com/r/wzxvyye)
+
+Если нашли баг или есть идея — создайте [Issue](https://github.com/wzxvyye/G435BatteryTray/issues).
 
 ---
 
-## License
+## Лицензия / License
 
 **MIT** — see [LICENSE](LICENSE).
