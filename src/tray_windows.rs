@@ -209,9 +209,9 @@ fn buttons() -> [Btn; BUTTON_COUNT] {
         Btn { id: ID_AUTOSTART, x: 138, y: 112, w: 118, h: 28, toggle: true },
         Btn { id: ID_COMBOS, x: 12, y: 146, w: 118, h: 28, toggle: true },
         Btn { id: ID_LANG, x: 138, y: 146, w: 118, h: 28, toggle: false },
-        Btn { id: ID_NOTIFY, x: 12, y: 180, w: 110, h: 28, toggle: true },
-        Btn { id: ID_QUIT, x: 134, y: 180, w: 110, h: 28, toggle: false },
-        Btn { id: ID_DONATE, x: 12, y: 216, w: 232, h: 28, toggle: false },
+        Btn { id: ID_NOTIFY, x: 12, y: 180, w: 140, h: 28, toggle: true },
+        Btn { id: ID_QUIT, x: 160, y: 180, w: 96, h: 28, toggle: false },
+        Btn { id: ID_DONATE, x: 12, y: 216, w: 244, h: 28, toggle: false },
     ]
 }
 

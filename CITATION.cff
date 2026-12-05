@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it."
+authors:
+  - family-names: wzxvyye
+    given-names: wzxvyye
+    orcid: ""
+title: "G435 Battery Tray"
+version: 0.3.0
+date-released: 2026-12-05
+url: "https://github.com/wzxvyye/G435BatteryTray"
+license: MIT
+repository-code: "https://github.com/wzxvyye/G435BatteryTray"
