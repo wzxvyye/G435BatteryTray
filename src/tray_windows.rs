@@ -58,7 +58,7 @@ const BUTTON_IDS: [i32; BUTTON_COUNT] =
     [ID_REFRESH, ID_AUTOSTART, ID_COMBOS, ID_LANG, ID_NOTIFY, ID_QUIT, ID_DONATE];
 
 const W: i32 = 268;
-const H: i32 = 220;
+const H: i32 = 256;
 const PW: i32 = 244;
 const PANEL_GAP: i32 = 8;
 
@@ -209,9 +209,9 @@ fn buttons() -> [Btn; BUTTON_COUNT] {
         Btn { id: ID_AUTOSTART, x: 138, y: 112, w: 118, h: 28, toggle: true },
         Btn { id: ID_COMBOS, x: 12, y: 146, w: 118, h: 28, toggle: true },
         Btn { id: ID_LANG, x: 138, y: 146, w: 118, h: 28, toggle: false },
-        Btn { id: ID_NOTIFY, x: 12, y: 180, w: 86, h: 28, toggle: true },
-        Btn { id: ID_QUIT, x: 104, y: 180, w: 86, h: 28, toggle: false },
-        Btn { id: ID_DONATE, x: 196, y: 180, w: 60, h: 28, toggle: false },
+        Btn { id: ID_NOTIFY, x: 12, y: 180, w: 110, h: 28, toggle: true },
+        Btn { id: ID_QUIT, x: 134, y: 180, w: 110, h: 28, toggle: false },
+        Btn { id: ID_DONATE, x: 12, y: 216, w: 232, h: 28, toggle: false },
     ]
 }
 
@@ -419,7 +419,10 @@ unsafe fn paint(hwnd: HWND) {
                     }
                 }
                 ID_QUIT => tr(state.lang, "Quit", "Выход").into(),
-                ID_DONATE => "\u{2665}".into(), // ♥
+                ID_DONATE => match state.lang {
+                    Lang::En => "\u{2665}  Support".into(),
+                    Lang::Ru => "\u{2665}  Поддержать".into(),
+                },
                 _ => String::new(),
             };
             let mut rc = RECT {
@@ -1314,7 +1317,6 @@ unsafe extern "system" fn wnd_proc(
                         }
                         ID_DONATE => {
                             unsafe {
-                                let url = to_wide("https://www.donationalerts.com/dashboard");
                                 let url = to_wide("https://www.donationalerts.com/r/wzxvyye");
                                 ShellExecuteW(null_mut(), to_wide("open").as_ptr(), url.as_ptr(), null(), null(), SW_SHOWNORMAL);
                             }
