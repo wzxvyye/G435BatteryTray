@@ -4,7 +4,7 @@ version = "0.3.0"
 edition = "2024"
 description = "G435 Battery Tray – popup with percentage, combos, charging detection, low-battery toast, EN/RU"
 license = "MIT"
-repository = "https://github.com/wzxvyye/g435-battery-tray"
+repository = "https://github.com/wzxvyye/G435BatteryTray"
 authors = ["wzxvyye"]
 
 [dependencies]

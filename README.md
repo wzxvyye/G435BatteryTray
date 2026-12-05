@@ -10,7 +10,7 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Size](https://img.shields.io/badge/EXE-~700KB-blue)
 
-[Скачать последний Release](https://github.com/wzxvyye/g435-battery-tray/releases/latest)
+[Скачать последний Release](https://github.com/wzxvyye/G435BatteryTray/releases/latest)
 
 </div>
 
@@ -46,7 +46,7 @@
 
 ### Как пользоваться
 
-1. Скачайте `.exe` со страницы [Releases](https://github.com/wzxvyye/g435-battery-tray/releases/latest).
+1. Скачайте `.exe` со страницы [Releases](https://github.com/wzxvyye/G435BatteryTray/releases/latest).
 2. Запустите — в системном трее появится значок с процентом.
 3. ПКМ (правый клик) по иконке — откроется попап.
 
@@ -122,8 +122,8 @@ g435-tray.exe --help       # справка
 <summary><b>Как собрать из исходников?</b></summary>
 
 ```
-git clone https://github.com/wzxvyye/g435-battery-tray
-cd g435-battery-tray
+git clone https://github.com/wzxvyye/G435BatteryTray
+cd G435BatteryTray
 cargo build --release
 ```
 Готовый .exe будет в target/release/g435-tray.exe.
@@ -234,8 +234,8 @@ Even when off, the tray icon and popup still turn red at ≤15%.
 <summary><b>Build from source</b></summary>
 
 ```
-git clone https://github.com/wzxvyye/g435-battery-tray
-cd g435-battery-tray
+git clone https://github.com/wzxvyye/G435BatteryTray
+cd G435BatteryTray
 cargo build --release
 ```
 Output: target/release/g435-tray.exe.
