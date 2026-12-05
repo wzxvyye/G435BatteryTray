@@ -82,6 +82,8 @@ struct UiState {
     line3: String,
     millivolts: String,
     tooltip: String,
+    /// Additional tooltip detail shown on the tray icon hover: percentage + time left / to full.
+    tooltip_sub: String,
     tone: Tone,
     autostart: bool,
     notify_low: bool,
@@ -98,6 +100,7 @@ impl Default for UiState {
             line3: String::new(),
             millivolts: String::new(),
             tooltip: "G435".into(),
+            tooltip_sub: String::new(),
             tone: Tone::Normal,
             autostart: false,
             notify_low: true,
@@ -268,13 +271,15 @@ fn apply_status(status: Status) {
         s.line3 = ui.line3.clone();
         s.millivolts = ui.millivolts.clone();
         s.tooltip = ui.tooltip.clone();
+        s.tooltip_sub = format!("{} — {}\n{}", pct.map_or("--%".into(), |v| format!("{v}%")), ui.line2, ui.millivolts);
         s.tone = ui.tone;
     });
     unsafe {
         let tray_ptr = std::ptr::addr_of_mut!(TRAY);
         if let Some(t) = (*tray_ptr).as_mut() {
             let _ = t.set_icon(Some(make_icon(pct, ui.tone)));
-            let _ = t.set_tooltip(Some(ui.tooltip));
+            let tip = with_state(|s| format!("🎧 G435\n{}\n{}", s.tooltip_sub, s.millivolts));
+            let _ = t.set_tooltip(Some(tip));
         }
     }
     let tone = ui.tone;
@@ -1477,6 +1482,7 @@ pub fn run(interval: Duration) {
         line3: pending.line3,
         millivolts: pending.millivolts,
         tooltip: pending.tooltip,
+        tooltip_sub: String::new(),
         tone: pending.tone,
         autostart: autostart::is_enabled(),
         notify_low: state::load_notify(),

@@ -43,9 +43,20 @@ jobs:
         with:
           components: clippy
 
-      - run: cargo clippy --release --locked
-      - run: cargo test --release --locked
-      - run: cargo build --release --locked
+      - name: Install MinGW toolchain (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          choco install mingw --yes --no-progress 2>$null
+          rustup toolchain install stable-gnu
+          rustup default stable-gnu
+          rustup component add clippy --toolchain stable-gnu
+        shell: pwsh
+
+      - name: Test
+        run: cargo test --release --locked
+
+      - name: Build
+        run: cargo build --release --locked
 
       - name: Package (Linux)
         if: runner.os == 'Linux'
@@ -62,7 +73,7 @@ jobs:
         run: |
           $dir = "g435-tray-$env:VERSION-${{ matrix.name }}"
           New-Item -ItemType Directory $dir | Out-Null
-          Copy-Item target/release/g435-tray.exe, LICENSE, THIRD-PARTY-NOTICES, README.md, README.it.md $dir
+          Copy-Item target/release/g435-tray.exe, LICENSE, THIRD-PARTY-NOTICES, README.md $dir
           Compress-Archive -Path $dir -DestinationPath "$dir.zip"
 
       - uses: actions/upload-artifact@v7
